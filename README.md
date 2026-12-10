@@ -1,10 +1,7 @@
 # still. v2 — study space
-Static, no build, no dependencies. Works on GitHub Pages and Chromebooks (installable, works offline).
+Minimlist study dashboard for students, by students
 
-## Deploy
-Upload everything in this folder (keep `icons/`) to a GitHub repo → Settings → Pages → deploy from `main` / root.
-
-## What's inside
+## Features
 - **Timer** – Focus / Short / Long / **Reverse** (count up, earn breaks). Timestamp-based, so it stays accurate in background tabs and survives reloads. Auto-start, chime, notifications, live tab title.
 - **Subjects** – tag every session; see per-subject time.
 - **Flashcards** – spaced repetition (Again/Hard/Good/Easy), bulk import (`question :: answer` or tab-separated from Quizlet).
