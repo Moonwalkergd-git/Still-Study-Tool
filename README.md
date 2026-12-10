@@ -1,5 +1,5 @@
-# still. v2 — study space
-Minimlist study dashboard for students, by students
+# still. study tool
+Minimalist study dashboard for students, by students
 
 ## Features
 - **Timer** – Focus / Short / Long / **Reverse** (count up, earn breaks). Timestamp-based, so it stays accurate in background tabs and survives reloads. Auto-start, chime, notifications, live tab title.
