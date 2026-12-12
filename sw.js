@@ -1,5 +1,6 @@
-const V='still-v6',FILES=['./','./index.html','./manifest.webmanifest','./favicon.svg','./icons/icon-192.png','./icons/icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)));self.skipWaiting()});
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
-e.respondWith(fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}return res}).catch(()=>caches.match(r).then(h=>h||caches.match('./index.html'))))});
+const V='still-v3'; // bump this on every deploy so users get the update
+const F=['./','index.html','style.css','manifest.webmanifest','icon-192.png','icon-512.png','js/app.js','js/state.js','js/db.js','js/core.js','js/timer.js','js/study.js','js/theme.js','js/plan.js','js/music.js','js/learn.js'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+self.addEventListener('message',e=>e.data==='skip'&&self.skipWaiting());
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(x=>{const c=x.clone();caches.open(V).then(k=>k.put(e.request,c));return x}).catch(()=>caches.match('index.html'))))});
