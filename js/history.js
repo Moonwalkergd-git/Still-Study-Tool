@@ -1,5 +1,4 @@
-
-
+import {S,V} from './state.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>{const m=Math.round(n/60);return m>=60?Math.floor(m/60)+'h '+m%60+'m':m+'m'};
 const history=()=>{
