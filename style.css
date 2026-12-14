@@ -1,42 +1,62 @@
-:root{--bg:#16171a;--card:#1f2023;--side:#121315;--text:#f2f2f3;--muted:#9a9ca3;--accent:#8b9cf7;--border:#2d2e33;--r:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fs:15px}
-*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:210px 1fr;min-height:100vh;background:var(--bg);color:var(--text);font:var(--fs)/1.5 var(--font)}
-nav{background:var(--side);border-right:1px solid var(--border);padding:18px 10px;position:sticky;top:0;height:100vh}
-nav b{display:block;padding:4px 12px 16px;font-size:1.25em;font-weight:600}
-nav a{display:block;padding:8px 12px;border-radius:calc(var(--r)/1.6);color:var(--muted);text-decoration:none}
-nav a.on,nav a:hover{background:var(--card);color:var(--text)}
-main{padding:28px;max-width:1100px;width:100%}
-h1{font-size:1.6em;font-weight:600;margin:0 0 16px}h2,h3{margin:.2em 0 .5em;font-weight:600}
-.card,.w{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 4px 18px #0002}
-.m{color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.g{flex:1}
-button{background:var(--accent);color:var(--bg);border:0;border-radius:calc(var(--r)/1.6);padding:8px 14px;font:inherit;cursor:pointer}
-button.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}button:disabled{opacity:.4;cursor:default}
-button small{display:block;opacity:.7;font-size:.75em}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input,textarea,select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:calc(var(--r)/1.6);padding:8px 10px;font:inherit}
-input[type=color]{padding:0;width:44px;height:30px}textarea{width:100%;min-height:80px}
-.wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.wg .w{margin:0}
-.wt{display:flex;gap:4px;margin-bottom:8px}.wt button{padding:2px 8px}
-.big{font-size:2.2em;font-weight:600;font-variant-numeric:tabular-nums}.huge{font-size:5em;font-weight:600;font-variant-numeric:tabular-nums}
-.bar{height:6px;background:var(--border);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--accent)}
-.tc{text-align:center;padding:30px}.flash{text-align:center;font-size:1.4em;padding:48px 20px;white-space:pre-wrap}
-.nb{display:grid;grid-template-columns:240px 1fr;gap:12px}.ni{padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--muted)}.ni.on,.ni:hover{background:var(--card);color:var(--text)}
-#nbody{min-height:50vh;outline:0;padding:12px 0}#ntitle{width:100%;font-size:1.4em;background:transparent;border:0}
-#nbody table,#nbody td{border:1px solid var(--border)}
-.done span{text-decoration:line-through;color:var(--muted)}.late{color:#f08a8a}
-#toast{position:fixed;bottom:16px;left:50%;transform:translate(-50%,20px);background:var(--card);border:1px solid var(--border);padding:10px 16px;border-radius:var(--r);opacity:0;pointer-events:none;transition:.2s}
-#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-#modal:not(:empty){position:fixed;inset:0;background:#0009;display:flex;justify-content:center;padding-top:12vh;z-index:9}
-#modal .card{width:min(520px,92vw);height:fit-content}#modal input{width:100%}
-@media(max-width:760px){body{grid-template-columns:1fr}nav{height:auto;position:static;display:flex;overflow-x:auto}nav b{padding:8px}.nb{grid-template-columns:1fr}main{padding:16px}.huge{font-size:3.4em}}
-html.rm *{transition:none!important;animation:none!important}@media(prefers-reduced-motion){*{transition:none!important}}
+/* still. offline shell — bump CACHE on every deploy */
+const CACHE = 'still-v5';
+const CORE = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './favicon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png'
+];
 
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cd{min-height:78px;border:1px solid var(--border);border-radius:calc(var(--r)/2);padding:4px;font-size:.8em;overflow:hidden}.cd.today{border-color:var(--accent)}
-.ci{border-left:3px solid var(--accent);padding-left:4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tag{border-left:3px solid;padding:2px 8px;background:var(--bg);border-radius:6px}
-input[type=range]{padding:0}details{margin:8px 0}
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(cache => cache.addAll(CORE))
+      .then(() => self.skipWaiting())
+  );
+});
 
-.bars{display:flex;gap:8px;align-items:flex-end;height:110px}.bars div{flex:1;text-align:center;font-size:.75em}.bars i{display:block;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
-.hm{display:grid;grid-template-columns:repeat(7,18px);gap:4px}.hm i{width:18px;height:18px;border-radius:4px;background:var(--accent)}
-.opt{display:block;width:100%;text-align:left;margin-bottom:8px;background:var(--card);color:var(--text);border:1px solid var(--border)}.ok{color:#7fd99a}.bad{color:#f08a8a}
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
 
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}.subrow{padding-left:28px}.history-row{padding:9px 0;border-bottom:1px solid var(--border)}.history-row:last-child{border:0}.done{opacity:.65}.done b,.done span.g{text-decoration:line-through}
-@media(max-width:760px){nav{gap:2px;align-items:center}nav b{position:sticky;left:0;background:var(--side);z-index:2}nav a{white-space:nowrap;font-size:.9em}}
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then(cache => cache.put('./index.html', copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request).then(cached => {
+      if (cached) return cached;
+      return fetch(request).then(response => {
+        if (response && response.ok && url.pathname.includes('/icons/')) {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(request, copy));
+        }
+        return response;
+      });
+    })
+  );
+});
