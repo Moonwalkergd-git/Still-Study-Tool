@@ -18,5 +18,4 @@ A minimalist, Chromebook-friendly study workspace. Built to keep planning, study
 ## Data and privacy
 Study data is stored locally in this browser using IndexedDB. Export a backup from Settings before changing devices or clearing browser data. Audio uploads are stored locally and are not included in the JSON backup.
 
-## Run locally
-Serve the folder from a local web server or deploy it with GitHub Pages. The app is a static site and does not require a backend.
+
