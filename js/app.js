@@ -2,7 +2,7 @@ import {S,A,I,V,R,init,flush,go,nav,toast,esc,save,uid,$} from './state.js';
 import * as C from './core.js';
 import {check,shown,el} from './timer.js';
 import {clean} from './study.js';
-import {apply} from './theme.js';import './plan.js';import './music.js';import './learn.js';
+import {apply} from './theme.js';import './plan.js';import './music.js';import './learn.js';import './subjects.js';import './history.js';
 const mins=()=>Math.round(S.sessions.filter(s=>C.dk(s.t)===C.dk(Date.now())).reduce((a,s)=>a+s.secs,0)/60);
 const W={
  clock:{n:'Welcome',h:()=>{const d=new Date(),g=d.getHours()<12?'Good morning':d.getHours()<18?'Good afternoon':'Good evening';return `<h2>${g}${S.prefs.name?', '+esc(S.prefs.name):''}</h2><p class="m">${d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><div class="big" data-clk>${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>`}},
@@ -12,6 +12,7 @@ const W={
  quick:{n:'Quick note',h:()=>`<h3>Quick note</h3><textarea id="qn" placeholder="Jot something down"></textarea><button data-a="qnote">Save as note</button>`},
  classes:{n:'Today\'s classes',h:()=>{const l=S.classes.filter(c=>c.days.includes(new Date().getDay())).sort((a,b)=>a.start<b.start?-1:1);return `<h3>Today's classes</h3>`+(l.map(c=>`<div class="row"><span class="g" style="color:${c.color}">${esc(c.name)}</span><span class="m">${c.start}-${c.end}${c.room?', '+esc(c.room):''}</span></div>`).join('')||'<p class="m">No classes today.</p>')}},
  upcoming:{n:'Upcoming',h:()=>{const o=S.assigns.filter(a=>!a.done&&a.due).sort((a,b)=>a.due<b.due?-1:1).slice(0,5);return `<h3>Upcoming</h3>`+(o.map(a=>`<div class="row"><span class="g">${esc(a.title)}</span><span class="m ${a.due<C.ymd()?'late':''}">${a.kind}, ${a.due}</span></div>`).join('')||'<p class="m">Nothing due.</p>')+'<a href="#/plan" class="m">Open planner</a>'}},
+ subjects:{n:'Subjects',h:()=>{const a=S.subjects.slice(0,4);return `<h3>Subjects</h3>`+(a.map(s=>`<div class="row"><span class="g">${esc(s.name)}</span><span class="m">${s.topics.filter(t=>t.done).length}/${s.topics.length} topics</span></div>`).join('')||'<p class="m">Add subjects and break them into topics.</p>')+'<a href="#/subjects" class="m">Open subject hub →</a>'}},
  timer:{n:'Timer',h:()=>`<h3>Timer</h3><div class="big" data-t>${shown()}</div><div class="row"><button data-a="ttoggle">${S.timer.running?'Pause':el()?'Resume':'Start'}</button><a href="#/timer" class="m">Open timer</a></div>`}};
 V.home=()=>{const o=S.prefs.order.filter(k=>W[k]&&!S.prefs.hidden.includes(k)),h=S.prefs.order.filter(k=>W[k]&&S.prefs.hidden.includes(k));
  return `<div class="row"><h1 class="g">Home</h1><button class="ghost" data-a="wedit">${R.edit?'Done':'Customize'}</button></div><div class="wg">${o.map(k=>`<section class="w" data-w="${k}" ${R.edit?'draggable="true"':''}>${R.edit?`<div class="wt"><button class="ghost" data-a="wmove" data-id="${k}" data-d="-1">Up</button><button class="ghost" data-a="wmove" data-id="${k}" data-d="1">Down</button><button class="ghost" data-a="whide" data-id="${k}">Hide</button></div>`:''}${W[k].h()}</section>`).join('')}</div>`+
@@ -45,6 +46,6 @@ document.addEventListener('keydown',e=>{const t=e.target,typing=/^(INPUT|TEXTARE
 setInterval(()=>{if(check())go();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=shown());document.querySelectorAll('[data-clk]').forEach(e=>e.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));document.title=S.timer.running?shown()+' · Still':'Still'},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else if(check())go()});addEventListener('pagehide',flush);
 (async()=>{try{await init()}catch(e){$('#main').innerHTML='<div class="card"><h2>Storage unavailable</h2><p class="m">Still could not open browser storage. Check that site data is not blocked, then reload.</p></div>';return}
- self.Still={S};S.prefs.order=[...S.prefs.order,...Object.keys(W).filter(k=>!S.prefs.order.includes(k))];apply();navigator.storage?.persist?.();check();render();
+ self.Still={S};S.subjects=S.subjects||[];S.prefs.order=[...S.prefs.order,...Object.keys(W).filter(k=>!S.prefs.order.includes(k))];apply();navigator.storage?.persist?.();check();render();
  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('Update ready',{label:'Reload',fn:()=>w.postMessage('skip')})})}));
  let rl;navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(!rl){rl=1;location.reload()}})})();
